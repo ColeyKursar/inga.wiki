@@ -1,0 +1,58 @@
+# Using the Inga API
+This documentation describes how to use Python to connect to the Inga application and interact with it through the API.  
+
+## Installing Requests
+Firstly, it is easiest to use a Python library called Requests to interact with the API. It will make creating queries much simpler. The documentation for that library can be found [here](http://docs.python-requests.org/en/master/). Install instructions for this library can be found on that link.
+
+## Background Information
+The URL for the API is `http://coleykursarlab.chpc.utah.edu/api/`. Append the name of the table you would like to access (in all lowercase) to the url to access a specific table. (For example, to access the Chemistry table, the URL is `http://coleykursarlab.chpc.utah.edu/api/chemistry`.)
+
+## Pagination
+Because the data sets can get very large, they are 'paginated' into groups of 1000. The response object will contain a field `next` with the URL for the next page in the response. The data for that page will be contained within the `results` field of each page. 
+
+## Querying the API
+### Retrieving data from the API
+In order to request information about a table or a row, use a `GET` request.
+
+The basic Python code to `GET` an entire table is below.
+
+```python
+url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
+chemistry = []                                               # The array we will load the chemistries into
+
+while True:                                                  # Keep looping until we run out of pages
+    resp = requests.get(url)                                 # Request the data from the given url
+    data = resp.json()                                       # Parse the result from JSON
+    chemistry += data["results"]                             # Add the results to the chemistry array
+
+    if data["next"] is None:                                 # If there is no next link ...
+        break                                                # ... then break out of the loop ...
+    else:                                                    # ... otherwise ...
+        url = data["next"]                                   # ... set the URL to the next page and repeat.
+```
+
+If you are looking for specific values, you should create a dictionary object with the name of the field you want to search on and the value you're looking for. An example is shown below.
+
+```python
+url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
+chemistry = []                                               # The array we will load the chemistries into
+
+payload = {'chemistry_number': 'cLeg877'}                    # Set up query params
+resp = requests.get(url, params=payload)                     # Make the initial request
+
+while True:                                                  # Keep looping until we run out of pages
+    data = resp.json()                                       # Parse the result from JSON
+    chemistry += data["results"]                             # Add the results to the chemistry array
+
+    if data["next"] is None:                                 # If there is no next link ...
+        break                                                # ... then break out of the loop ...
+    else:                                                    # ... otherwise ...
+        url = data["next"]                                   # ... set the URL to the next page and repeat.
+
+    resp = requests.get(url)                                 # Request the data from the next url
+```
+
+### Saving new data with the API
+To write data to the database, you should use a `POST` request. This is different from a `GET` request, but the command to perform it is similar. One gotcha that may be strange at first is that if you want to associate a row with another row (like a key) you will have to `GET` the associated object and `POST` its id along with the new object. An example for this is shown below. 
+
+
