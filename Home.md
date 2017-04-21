@@ -68,7 +68,7 @@ data = resp.json()                                       # Parse the resulting J
 if len(data["results"]) > 1:                             # If more than one plant was returned...
     raise ValueError                                     # ...raise an error
 
-plant_id = data["results"][0]["plant_number"]            # Otherwise, save the plant_id
+plant_id = data["results"][0]["plant_id"]            # Otherwise, save the plant_id
 
 url= "http://coleykursarlab.chpc.utah.edu/api/chemistry" # The URL for chemistry
 
