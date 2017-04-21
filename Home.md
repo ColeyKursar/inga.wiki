@@ -65,7 +65,7 @@ payload = {'plant_number': '56',
 resp = requests.get(url, params=payload)                 # Get the matching plant(s)
 data = resp.json()                                       # Parse the resulting JSON
 
-if len(data["results"]) > 1:                             # If more than one plant was returned...
+if len(data["results"]) != 1:                             # If more than one plant was returned...
     raise ValueError                                     # ...raise an error
 
 plant_id = data["results"][0]["plant_id"]            # Otherwise, save the plant_id
