@@ -55,4 +55,39 @@ while True:                                                  # Keep looping unti
 ### Saving new data with the API
 To write data to the database, you should use a `POST` request. This is different from a `GET` request, but the command to perform it is similar. One gotcha that may be strange at first is that if you want to associate a row with another row (like a key) you will have to `GET` the associated object and `POST` its id along with the new object. An example for this is shown below. 
 
+```python
 
+url = "http://coleykursarlab.chpc.utah.edu/api/plant"    # The URL where the data is located
+
+payload = {'plant_number': '56',
+           'site': 'Nourages'}                           # Set up query params for plant
+
+resp = requests.get(url, params=payload)                 # Get the matching plant(s)
+data = resp.json()                                       # Parse the resulting JSON
+
+if len(data["results"]) > 1:                             # If more than one plant was returned...
+    raise ValueError                                     # ...raise an error
+
+plant_id = data["results"][0]["plant_number"]            # Otherwise, save the plant_id
+
+url= "http://coleykursarlab.chpc.utah.edu/api/chemistry" # The URL for chemistry
+
+new_chemistry = {
+    "generic": false,
+    "chemistry_number": "cFakeChem",
+    "date": datetime.datetime.now(),
+    "exp_min": "10",
+    "exp_max": "",
+    "fwg": "",
+    "exp_vs_mat": "",
+    "use_field": "",
+    "box_number": "10",
+    "extracted": False,
+    "plant": plant_id
+}                                                        # Set up new chemistry to save. Note, not all fields must be included. See table information for the required fields and the defaults for non-required fields
+
+resp = requests.post(url, data=new_chemistry)            # Save the object
+
+if resp.status_code >= 300:                              # A response code between 200 and 299 indicates success!
+    raise ValueError
+```
