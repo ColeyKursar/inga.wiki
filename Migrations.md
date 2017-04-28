@@ -12,7 +12,11 @@ To activate the virtual environment, type the command `. ingaenv/bin/activate`. 
 # Updating code and SQL
 To update the code and migrate the data, run the following commands:
  1. `git pull`
- 2. `python manage.py makemigrations`
- 3. `python manage.py migrate`
+ 2. `cd kursarcoley`
+ 3. `python manage.py makemigrations`
+ 4. `python manage.py migrate`
+
+Sometimes after running `git pull`, you will have to approve a merge commit. You will see the text `Merge branch 'master'...` at the top of the screen. To approve, press `ESC`, type `:wq`, and hit `Enter`.
+
 If you specified new fields as required without providing a default, you will be prompted to provide a default during the `makemigrations` step. Otherwise, congratulations, you've modified the database. 
 
