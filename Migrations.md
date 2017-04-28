@@ -20,3 +20,5 @@ Sometimes after running `git pull`, you will have to approve a merge commit. You
 
 If you specified new fields as required without providing a default, you will be prompted to provide a default during the `makemigrations` step. Otherwise, congratulations, you've modified the database. 
 
+# Restarting the application server
+To restart Apache, run the command `sudo systemctl restart apache`
