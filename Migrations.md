@@ -1,5 +1,5 @@
 # Connecting to the server
-You should use SSH to connect to the server. On Windows, you should download [PuTTY](http://www.putty.org), and on Mac you should use Terminal. If you are using PuTTY, type `coleykursarlab.chpc.utah.edu` into the Host Name box and click "Connect". It will prompt you for your username, this is your uNID. Your password is your CHPC password. 
+You should use SSH to connect to the server. On Windows, you should download [PuTTY](http://www.putty.org), and on Mac you should use Terminal. If you are using PuTTY, type `coleykursarlab.chpc.utah.edu` into the Host Name box and click "Open". It will prompt you for your username, this is your uNID. Your password is your CHPC password. 
 
 If you are using terminal, type the command `ssh (your uNID)@coleykursarlab.chpc.utah.edu`. Your password is your CHPC password. The command should not include any parentheses, for example, `ssh u0123456@coleykursarlab.chpc.utah.edu`.
 
