@@ -39,8 +39,8 @@ If you are looking for specific values, you should create a list object with the
 url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry/"    # The URL where the data are located
 chemistry <- list()                                            # The array we will load the data into
 
-payload <- list('chemistry_number' = 'cLeg877')                    # Set up query params
-resp = requests.get(url, query = payload)                     # Make the initial request
+payload <- list('chemistry_number' = 'cLeg877')                # Set up query params
+resp = requests.get(url, query = payload)                      # Make the initial request
 
 while(TRUE) {                                                  # Keep looping until we run out of pages
     resp = GET(url)                                            # Request the data from the given url
