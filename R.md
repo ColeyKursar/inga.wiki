@@ -60,37 +60,37 @@ To write data to the database, you should use a `POST` request. This is differen
 
 ```r
 
-url = "http://coleykursarlab.chpc.utah.edu/api/plant"    # The URL where the data is located
+url <- "http://coleykursarlab.chpc.utah.edu/api/plant"         # The URL where the data is located
 
-payload = {'plant_number': '56',
-           'site': 'Nourages'}                           # Set up query params for plant
+payload <- list('plant_number' = '56',
+           'site' = 'Nourages')                                # Set up query params for plant
 
-resp = requests.get(url, params=payload)                 # Get the matching plant(s)
-data = resp.json()                                       # Parse the resulting JSON
+resp <- GET(url, query = payload)                              # Get the matching plant(s)
+data <- content(resp)                                          # Parse the resulting JSON
 
-if len(data["results"]) != 1:                             # If more than one plant was returned...
-    raise ValueError                                     # ...raise an error
+if(length(data$results) != 1) {                                # If more than one plant was returned...
+    stop("value error: invalid number of rows")                # ...raise an error
+}
+plant_id <- data$results[[1]]$id                               # Otherwise, save the plant_id
 
-plant_id = data["results"][0]["plant_id"]            # Otherwise, save the plant_id
+url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry"     # The URL for chemistry
 
-url= "http://coleykursarlab.chpc.utah.edu/api/chemistry" # The URL for chemistry
+new_chemistry <- list(                                         # Set up new chemistry to save. Note,
+    "generic" = FALSE,                                         # not all fields must be included.
+    "chemistry_number" = "cFakeChem",                          # See table information for the required fields
+    "date" = "0001-01-01",                                     # and the defaults for non-required fields.
+    "exp_min" = "10",
+    "exp_max" = "",
+    "fwg" = "",
+    "exp_vs_mat" = "",
+    "use_field" = "",
+    "box_number" = "10",
+    "extracted" = FALSE,
+    "plant" = plant_id
+)                                                       
 
-new_chemistry = {
-    "generic": false,
-    "chemistry_number": "cFakeChem",
-    "date": datetime.datetime.now(),
-    "exp_min": "10",
-    "exp_max": "",
-    "fwg": "",
-    "exp_vs_mat": "",
-    "use_field": "",
-    "box_number": "10",
-    "extracted": False,
-    "plant": plant_id
-}                                                        # Set up new chemistry to save. Note, not all fields must be included. See table information for the required fields and the defaults for non-required fields
+resp <- POST(url, body = new_chemistry)                        # Save the object
 
-resp = requests.post(url, data=new_chemistry)            # Save the object
-
-if resp.status_code >= 300:                              # A response code between 200 and 299 indicates success!
-    raise ValueError
+if(resp???? >= 300) stop("upload failed")                      # A response code between 200 and 299 indicates success!
+    
 ```
