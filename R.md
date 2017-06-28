@@ -17,39 +17,42 @@ In order to request information about a table or a row, use a `GET` request.
 The basic R code to `GET` an entire table is below.
 
 ```r
-url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
-chemistry = []                                               # The array we will load the chemistries into
+url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry/"    # The URL where the data are located
+chemistry <- list()                                            # The array we will load the data into
 
-while True:                                                  # Keep looping until we run out of pages
-    resp = requests.get(url)                                 # Request the data from the given url
-    data = resp.json()                                       # Parse the result from JSON
-    chemistry += data["results"]                             # Add the results to the chemistry array
+while(TRUE) {                                                  # Keep looping until we run out of pages
+    resp = GET(url)                                            # Request the data from the given url
+    data = content(resp)                                       # Parse the result from JSON
+    chemistry = c(chemistry, data$results)                     # Add the results to the chemistry array
 
-    if data["next"] is None:                                 # If there is no next link ...
-        break                                                # ... then break out of the loop ...
-    else:                                                    # ... otherwise ...
-        url = data["next"]                                   # ... set the URL to the next page and repeat.
+    if(is.null(data$"next")) {                                 # If there is no next link ...
+        break                                                  # ... then break out of the loop ...
+    }                                                          
+    else {                                                     # ... otherwise ...
+        url = data["next"]                                     # ... set the URL to the next page and repeat.
+    }                                   
 ```
 
-If you are looking for specific values, you should create a dictionary object with the name of the field you want to search on and the value you're looking for. An example is shown below.
+If you are looking for specific values, you should create a list object with the name of the field you want to search on and the value you're looking for. An example is shown below.
 
 ```r
-url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
-chemistry = []                                               # The array we will load the chemistries into
+url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry/"    # The URL where the data are located
+chemistry <- list()                                            # The array we will load the data into
 
-payload = {'chemistry_number': 'cLeg877'}                    # Set up query params
-resp = requests.get(url, params=payload)                     # Make the initial request
+payload <- list('chemistry_number' = 'cLeg877')                    # Set up query params
+resp = requests.get(url, query = payload)                     # Make the initial request
 
-while True:                                                  # Keep looping until we run out of pages
-    data = resp.json()                                       # Parse the result from JSON
-    chemistry += data["results"]                             # Add the results to the chemistry array
+while(TRUE) {                                                  # Keep looping until we run out of pages
+    resp = GET(url)                                            # Request the data from the given url
+    data = content(resp)                                       # Parse the result from JSON
+    chemistry = c(chemistry, data$results)                     # Add the results to the chemistry array
 
-    if data["next"] is None:                                 # If there is no next link ...
-        break                                                # ... then break out of the loop ...
-    else:                                                    # ... otherwise ...
-        url = data["next"]                                   # ... set the URL to the next page and repeat.
-
-    resp = requests.get(url)                                 # Request the data from the next url
+    if(is.null(data$"next")) {                                 # If there is no next link ...
+        break                                                  # ... then break out of the loop ...
+    }                                                          
+    else {                                                     # ... otherwise ...
+        url = data["next"]                                     # ... set the URL to the next page and repeat.
+    }   
 ```
 
 ### Saving new data with the API
