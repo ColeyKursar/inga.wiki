@@ -60,7 +60,7 @@ To write data to the database, you should use a `POST` request. This is differen
 url = "http://coleykursarlab.chpc.utah.edu/api/plant"    # The URL where the data is located
 
 payload = {'plant_number': '56',
-           'site': 'Nourages'}                           # Set up query params for plant
+           'site': 'Nouragues'}                           # Set up query params for plant
 
 resp = requests.get(url, params=payload)                 # Get the matching plant(s)
 data = resp.json()                                       # Parse the resulting JSON
