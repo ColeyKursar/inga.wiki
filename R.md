@@ -63,7 +63,7 @@ To write data to the database, you should use a `POST` request. This is differen
 url <- "http://coleykursarlab.chpc.utah.edu/api/plant"         # The URL where the data is located
 
 payload <- list('plant_number' = '56',
-           'site' = 'Nouragues')                                # Set up query params for plant
+           'site' = 'Nouragues')                               # Set up query params for plant
 
 resp <- GET(url, query = payload)                              # Get the matching plant(s)
 data <- content(resp)                                          # Parse the resulting JSON
@@ -91,6 +91,6 @@ new_chemistry <- list(                                         # Set up new chem
 
 resp <- POST(url, body = new_chemistry)                        # Save the object
 
-if(resp???? >= 300) stop("upload failed")                      # A response code between 200 and 299 indicates success!
+if(resp$status_code >= 300) stop("upload failed")              # A response code between 200 and 299 indicates success!
     
 ```
