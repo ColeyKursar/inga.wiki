@@ -17,7 +17,7 @@ In order to request information about a table or a row, use a `GET` request.
 The basic Python code to `GET` an entire table is below.
 
 ```python
-url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
+url = "http://coleykursarlab.chpc.utah.edu/api/chemistry/"   # The URL where the data is located
 chemistry = []                                               # The array we will load the chemistries into
 
 while True:                                                  # Keep looping until we run out of pages
@@ -34,7 +34,7 @@ while True:                                                  # Keep looping unti
 If you are looking for specific values, you should create a dictionary object with the name of the field you want to search on and the value you're looking for. An example is shown below.
 
 ```python
-url = "http://coleykursarlab.chpc.utah.edu/api/chemistry"    # The URL where the data is located
+url = "http://coleykursarlab.chpc.utah.edu/api/chemistry/"   # The URL where the data is located
 chemistry = []                                               # The array we will load the chemistries into
 
 payload = {'chemistry_number': 'cLeg877'}                    # Set up query params
@@ -57,20 +57,20 @@ To write data to the database, you should use a `POST` request. This is differen
 
 ```python
 
-url = "http://coleykursarlab.chpc.utah.edu/api/plant"    # The URL where the data is located
+url = "http://coleykursarlab.chpc.utah.edu/api/plant/"   # The URL where the data is located
 
 payload = {'plant_number': '56',
-           'site': 'Nouragues'}                           # Set up query params for plant
+           'site': 'Nouragues'}                          # Set up query params for plant
 
 resp = requests.get(url, params=payload)                 # Get the matching plant(s)
 data = resp.json()                                       # Parse the resulting JSON
 
-if len(data["results"]) != 1:                             # If more than one plant was returned...
+if len(data["results"]) != 1:                            # If more than one plant was returned...
     raise ValueError                                     # ...raise an error
 
 plant_id = data["results"][0]["plant_id"]            # Otherwise, save the plant_id
 
-url= "http://coleykursarlab.chpc.utah.edu/api/chemistry" # The URL for chemistry
+url= "http://coleykursarlab.chpc.utah.edu/api/chemistry/" # The URL for chemistry
 
 new_chemistry = {
     "generic": false,
