@@ -60,7 +60,7 @@ To write data to the database, you should use a `POST` request. This is differen
 
 ```r
 
-url <- "http://coleykursarlab.chpc.utah.edu/api/plant"         # The URL where the data is located
+url <- "http://coleykursarlab.chpc.utah.edu/api/plant/"         # The URL where the data is located
 
 payload <- list('plant_number' = '56',
            'site' = 'Nouragues')                               # Set up query params for plant
@@ -73,7 +73,7 @@ if(length(data$results) != 1) {                                # If more than on
 }
 plant_id <- data$results[[1]]$id                               # Otherwise, save the plant_id
 
-url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry"     # The URL for chemistry
+url <- "http://coleykursarlab.chpc.utah.edu/api/chemistry/"     # The URL for chemistry
 
 new_chemistry <- list(                                         # Set up new chemistry to save. Note,
     "generic" = FALSE,                                         # not all fields must be included.
