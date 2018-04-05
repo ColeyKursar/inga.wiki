@@ -5,7 +5,7 @@ This documentation describes how to use Python to connect to the Inga applicatio
 Firstly, it is easiest to use a Python library called Requests to interact with the API. It will make creating queries much simpler. The documentation for that library can be found [here](http://docs.python-requests.org/en/master/). Install instructions for this library can be found on that link.
 
 ## Background Information
-The URL for the API is `http://coleykursarlab.chpc.utah.edu/api/`. Append the name of the table you would like to access (in all lowercase) to the url to access a specific table. (For example, to access the Chemistry table, the URL is `http://coleykursarlab.chpc.utah.edu/api/chemistry`.)
+The URL for the API is `http://coleykursarlab.chpc.utah.edu/api/`. Append the name of the table you would like to access (in all lowercase) to the url to access a specific table. (For example, to access the Chemistry table, the URL is `http://coleykursarlab.chpc.utah.edu/api/chemistry/`).
 
 ## Pagination
 Because the data sets can get very large, they are 'paginated' into groups of 1000. The response object will contain a field `next` with the URL for the next page in the response. The data for that page will be contained within the `results` field of each page. 
@@ -34,7 +34,7 @@ while True:                                                  # Keep looping unti
 If you are looking for specific values, you should create a dictionary object with the name of the field you want to search on and the value you're looking for. An example is shown below.
 
 ```python
-url = "http://coleykursarlab.chpc.utah.edu/api/chemistry/"   # The URL where the data is located
+url = "http://coleykursarlab.chpc.utah.edu/api/chemistry/"   # The URL where the data are located
 chemistry = []                                               # The array we will load the chemistries into
 
 payload = {'chemistry_number': 'cLeg877'}                    # Set up query params
@@ -57,7 +57,7 @@ To write data to the database, you should use a `POST` request. This is differen
 
 ```python
 
-url = "http://coleykursarlab.chpc.utah.edu/api/plant/"   # The URL where the data is located
+url = "http://coleykursarlab.chpc.utah.edu/api/plant/"   # The URL where the data are located
 
 payload = {'plant_number': '56',
            'site': 'Nouragues'}                          # Set up query params for plant
@@ -68,12 +68,12 @@ data = resp.json()                                       # Parse the resulting J
 if len(data["results"]) != 1:                            # If more than one plant was returned...
     raise ValueError                                     # ...raise an error
 
-plant_id = data["results"][0]["plant_id"]            # Otherwise, save the plant_id
+plant_id = data["results"][0]["plant_id"]                # Otherwise, save the plant_id
 
 url= "http://coleykursarlab.chpc.utah.edu/api/chemistry/" # The URL for chemistry
 
 new_chemistry = {
-    "generic": false,
+    "generic": False,
     "chemistry_number": "cFakeChem",
     "date": datetime.datetime.now(),
     "exp_min": "10",
