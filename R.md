@@ -5,7 +5,7 @@ This documentation describes how to use R to connect to the Inga application and
 Firstly, it is easiest to use a R library called httr to interact with the API. It will make creating queries much simpler. The documentation for that library can be found [here](https://cran.r-project.org/web/packages/httr/httr.pdf).
 
 ## Background Information
-The URL for the API is `http://coleykursarlab.chpc.utah.edu/api/`. Append the name of the table you would like to access (in all lowercase) to the url to access a specific table. (For example, to access the Chemistry table, the URL is `http://coleykursarlab.chpc.utah.edu/api/chemistry`.)
+The URL for the API is `http://coleykursarlab.chpc.utah.edu/api/`. Append the name of the table you would like to access (in all lowercase) to the url to access a specific table. (For example, to access the Chemistry table, the URL is `http://coleykursarlab.chpc.utah.edu/api/chemistry/`).
 
 ## Pagination
 Because the data sets can get very large, they are 'paginated' into groups of 1000. The response object will contain a field `next` with the URL for the next page in the response. The data for that page will be contained within the `results` field of each page. 
