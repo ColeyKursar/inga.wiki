@@ -1,3 +1,8 @@
+Detailed documentation on migrations using django can be found [here](https://docs.djangoproject.com/en/2.0/topics/migrations/). Migrations are Django’s way of propagating changes you make to your models (adding a field, deleting a model, etc.) into your database schema.
+
+# Make changes to models.py file
+In order to add or remove column to a table in the database or make other structural changes, edit the models.py file and push changes to this repository.
+
 # Connecting to the server
 You should use SSH to connect to the server. On Windows, you should download [PuTTY](http://www.putty.org), and on Mac you should use Terminal. If you are using PuTTY, type `coleykursarlab.chpc.utah.edu` into the Host Name box and click "Open". It will prompt you for your username, this is your uNID. Your password is your CHPC password. 
 
@@ -10,11 +15,11 @@ To navigate to the source directory, use the command `cd /var/www/webapps/inga`.
 If on a Windows computer, run the command `bash`. To activate the virtual environment, type the command `. ingaenv/bin/activate`. You should see the prefix `(ingaenv)` in front of your command prompt now. 
 
 # Updating code and SQL
-To update the code and migrate the data, run the following commands:
- 1. `git pull`
+To update the code and migrate the data, run the following commands. Commands beginning with `sudo` may prompt you to re-enter your password.
+ 1. `sudo git pull`
  2. `cd kursarcoley`
- 3. `python manage.py makemigrations`
- 4. `python manage.py migrate`
+ 3. `sudo python manage.py makemigrations`
+ 4. `sudo python manage.py migrate`
 
 Sometimes after running `git pull`, you will have to approve a merge commit. You will see the text `Merge branch 'master'...` at the top of the screen. To approve, press `ESC`, type `:wq`, and hit `Enter`.
 
