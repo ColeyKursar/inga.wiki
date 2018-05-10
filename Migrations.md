@@ -7,7 +7,7 @@ If you are using terminal, type the command `ssh (your uNID)@coleykursarlab.chpc
 To navigate to the source directory, use the command `cd /var/www/webapps/inga`.
 
 # Activating the virtual environment
-To activate the virtual environment, type the command `. ingaenv/bin/activate`. You should see the prefix `(ingaenv)` in front of your command prompt now. 
+If on a Windows computer, run the command `bash`. To activate the virtual environment, type the command `. ingaenv/bin/activate`. You should see the prefix `(ingaenv)` in front of your command prompt now. 
 
 # Updating code and SQL
 To update the code and migrate the data, run the following commands:
