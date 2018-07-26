@@ -15,13 +15,13 @@ To navigate to the source directory, use the command `cd /var/www/webapps/inga`.
 If on a Windows computer, run the command `bash`. To activate the virtual environment, type the command `. ingaenv/bin/activate`. You should see the prefix `(ingaenv)` in front of your command prompt now. 
 
 # Updating code and SQL
-To update the code and migrate the data, run the following commands. Commands beginning with `sudo` may prompt you to re-enter your password.
+To update the code and migrate the changes, run the following commands. Commands beginning with `sudo` may prompt you to re-enter your password.
  1. `sudo git pull`
  2. `cd kursarcoley`
  3. `sudo python manage.py makemigrations`
  4. `sudo python manage.py migrate`
 
-Sometimes after running `git pull`, you will have to approve a merge commit. You will see the text `Merge branch 'master'...` at the top of the screen. To approve, press `ESC`, type `:wq`, and hit `Enter`.
+Sometimes after running `git pull`, you will have to approve a merge commit. You will see the text `Merge branch 'master'...` at the top of the screen. To approve, press `ESC`, type `:wq`, and hit `Enter`. Not all changes to the database are propagated through migrations. If you are making a non-structural change such as editing a custom save method for one of the models/tables, you need to restart the server: `sudo systemctl restart httpd`.
 
 If you specified new fields as required without providing a default, you will be prompted to provide a default during the `makemigrations` step. Otherwise, congratulations, you've modified the database. 
 
