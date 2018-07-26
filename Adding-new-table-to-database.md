@@ -6,20 +6,24 @@ Create new table and migrate to database following instructions in Migrations se
 Add new table name (the name used in inga/models.py) to the end of the comma separated list starting with `from inga.models import`.
 For each new table you created, add the 5 lines you see repeate the whole file. Generally, follow the format: 
 
-`class TableSerializer(ModelSerializer):`
-`    class Meta:`
-`        model = Table`
-`        fields = '__all__'`
+```python
+class TableSerializer(ModelSerializer):
+    class Meta:
+        model = Table
+        fields = '__all__'
+```
 
 ## 2. Create ViewSets for each new table in ingaapi/views.py 
 * Add new table name(s) to import line at top of this file as in previous step. 
 * Add the serializers to the line starting with `from ingaapi.serializers import`, just add each of the different TableSerializers you created in the last step (i.e. ChemistrySerializer for table named Chemistry, etc.)
 * At the bottom of the file, add the viewsets. This looks like:
 
-`class TableViewSet(ModelViewSet):`
-`    queryset = Table.objects.all()`
-`    serializer_class = TableSerializer`
-`    filter_fiels = '__all__'`
+```python
+class TableViewSet(ModelViewSet):
+    queryset = Table.objects.all()
+    serializer_class = TableSerializer
+    filter_fiels = '__all__'
+```
 
 ## 3. Register viewsets with the url router in ingaapi/urls.py
 At the end of the `router.register` block of code, add a line for each new table, that reads `router.register(r'table', views.TableViewSet)`
