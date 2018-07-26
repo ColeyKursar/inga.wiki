@@ -1,7 +1,16 @@
 Detailed documentation on migrations using django can be found [here](https://docs.djangoproject.com/en/2.0/topics/migrations/). Migrations are Django’s way of propagating changes you make to your models (adding a field, deleting a model, etc.) into your database schema.
 
-# Make changes to models.py file
-In order to add or remove column to a table in the database or make other structural changes, edit the models.py file and push changes to this repository.
+# Make changes to inga/models.py file
+This might involve:
+* Adding new table to models.py file. Follow template used for existing tables. The general format is:
+```python
+class TableName(IngaBase):
+    column_name1 = models.DataType(blank=True, null=True)
+    column_name2 = models.DataType(blank=True, null=True)
+```
+* Adding or removing a column to a table in the database or make other structural changes.
+
+After completing changes and saving the file, push changes to this repository.
 
 # Connecting to the server
 You should use SSH to connect to the server. On Windows, you should download [PuTTY](http://www.putty.org), and on Mac you should use Terminal. If you are using PuTTY, type `coleykursarlab.chpc.utah.edu` into the Host Name box and click "Open". It will prompt you for your username, this is your uNID. Your password is your CHPC password. 
