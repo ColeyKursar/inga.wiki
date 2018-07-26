@@ -3,8 +3,8 @@ Create new table and migrate to database following instructions in Migrations se
 
 # Give new table a URL
 ## 1. Create serializers for models in ingaapi/serializers.py
-Add new table name (the name used in inga/models.py) to the end of the comma separated list starting with `from inga.models import`.
-For each new table you created, add the 5 lines you see repeate the whole file. Generally, follow the format: 
+* Add new table name (the name used in inga/models.py) to the end of the comma separated list starting with `from inga.models import`.
+* For each new table you created, add the 5 lines you see repeat the whole file. Generally, follow the format: 
 
 ```python
 class TableSerializer(ModelSerializer):
