@@ -35,4 +35,4 @@ At the end of the `router.register` block of code, add a line for each new table
 * Make sure you are in a bash shell by running `bash`
 * Navigate to the application directory with `cd /var/www/webapps/inga`
 * Run `sudo git pull`. It will prompt for your password. You should see a message that Git is updating files. If you don't, you probably didn't correctly push your changes to GitHub -- check in a browser.
-* Restart the server with `sudo systemctl restart httpd`. It should restart (you won't see any output unless something goes wrong).
+* Restart the server with `sudo systemctl restart inga`. It should restart (you won't see any output unless something goes wrong).
